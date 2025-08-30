@@ -1,84 +1,145 @@
 <!DOCTYPE html>
 <html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="description" content="Bookmarker" />
+        <title>Bookmark</title>
+        <link
+            rel="shortcut icon"
+            href="images/bookmark.png"
+            type="image/x-icon"
+        />
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Bookmarker">
-    <title>Bookmark</title>
-    <link rel="shortcut icon" href="images/bookmark.png" type="image/x-icon">
+        <!-- &&Font awesome -->
+        <link rel="stylesheet" href="css/all.min.css" />
+        <!-- ^Style Bootstrap -->
+        <link rel="stylesheet" href="css/bootstrap.min.css" />
+        <!-- ^Main Style -->
+        <link rel="stylesheet" href="css/main.css" />
+    </head>
 
-    <!-- &&Font awesome -->
-    <link rel="stylesheet" href="css/all.min.css">
-    <!-- ^Style Bootstrap -->
-    <link rel="stylesheet" href="css/bootstrap.min.css">
-    <!-- ^Main Style -->
-    <link rel="stylesheet" href="css/main.css">
-</head>
+    <body>
+        <header>
+            <div class="container py-5">
+                <h1 class="display-5 mx-auto fw-medium py-2 position-relative">
+                    Bookmarker
+                </h1>
+            </div>
+        </header>
 
-<body >
+        <main>
+            <section class="bookFavorite">
+                <div class="container py-4">
+                    <h2 class="text-center h4 mb-4">
+                        <i class="fa-solid fa-bookmark"></i>Bookmark your
+                        favorite sites<i class="fa-solid fa-bookmark"></i>
+                    </h2>
 
-    <header>
-        <div class="container py-5">
-            <h1 class="display-5 mx-auto fw-medium py-2 position-relative">Bookmarker</h1>
-        </div>
-    </header>
-
-    <main>
-        <section class="bookFavorite">
-            <div class="container py-4">
-                <h2 class="text-center h4 mb-4"><i class="fa-solid fa-bookmark"></i>Bookmark your favorite sites<i
-                        class="fa-solid fa-bookmark"></i></h2>
-
-
-                <div class="formBook">
-                    <div class="form mt-3">
-                        <div class="mb-3">
-                            <label for="bookmarkName" class="form-label fw-semibold"> <i
-                                    class="fa-solid fa-book-bookmark me-2"></i>Site Name</label>
-                            <input oninput="validationName()" type="text" class="form-control" id="bookmarkName" name="bookmarkName"
-                                placeholder="Bookmark Name">
+                    <div class="formBook">
+                        <div class="form mt-3">
+                            <div class="mb-3">
+                                <label
+                                    for="bookmarkName"
+                                    class="form-label fw-semibold"
+                                >
+                                    <i
+                                        class="fa-solid fa-book-bookmark me-2"
+                                    ></i
+                                    >Site Name</label
+                                >
+                                <input
+                                    oninput="validationName()"
+                                    type="text"
+                                    class="form-control"
+                                    id="bookmarkName"
+                                    name="bookmarkName"
+                                    placeholder="Bookmark Name"
+                                />
+                            </div>
                         </div>
-                    </div>
 
-                    <div class="form mt-4">
-                        <div class="mb-3">
-                            <label for="siteUrl" class="form-label fw-semibold"> <i
-                                    class="fa-solid fa-link me-2"></i>Site URL</label>
-                            <input oninput="validationUrl()" type="url" class="form-control" id="siteUrl" placeholder="Website URL">
+                        <div class="form mt-4">
+                            <div class="mb-3">
+                                <label
+                                    for="siteUrl"
+                                    class="form-label fw-semibold"
+                                >
+                                    <i class="fa-solid fa-link me-2"></i>Site
+                                    URL</label
+                                >
+                                <input
+                                    oninput="validationUrl()"
+                                    type="url"
+                                    class="form-control"
+                                    id="siteUrl"
+                                    placeholder="Website URL"
+                                />
+                            </div>
                         </div>
-                    </div>
 
-
-                    <div class="text-center mt-4">
-                        <button onclick="createBookmark()" type="button" class="btn btn-submit">Submit</button>
+                        <div class="text-center mt-4">
+                            <button
+                                onclick="createBookmark()"
+                                type="button"
+                                class="btn btn-submit"
+                            >
+                                Submit
+                            </button>
+                        </div>
                     </div>
                 </div>
+            </section>
 
+            <section class="bookMark py-4">
+                <div class="container">
+                    <table
+                        class="table table-light text-center text-capitalize"
+                    >
+                        <thead>
+                            <tr>
+                                <th>index</th>
+                                <th>website name</th>
+                                <th>visit</th>
+                                <th>delete</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dataBookMark"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <div
+                class="light-container d-none w-100 vh-100 position-absolute top-0 start-0 d-flex justify-content-center align-items-center"
+            >
+                <div class="box-model bg-light w-500 p-4 rounded-3">
+                    <div class="circles d-flex justify-content-between mb-4">
+                        <div>
+                            <span class="circle"></span>
+                            <span class="circle"></span>
+                            <span class="circle"></span>
+                        </div>
+                        <i id="close" class="fa-solid fa-xmark fs-4 cursor-pointer"></i>
+                    </div>
+                    <p class="h5 mb-3"> 
+                        Site Name or Url is not valid, Please follow the rules
+                        below :
+                    </p>
+                    <div class="rule pt-1">
+                        <p class="fs-18">
+                            <i class="fa-regular fa-circle-right me-2"></i>Site name
+                            must contain at least 3 characters
+                        </p>
+                        <p class="fs-18 mb-0">
+                            <i class="fa-regular fa-circle-right me-2"></i>Site URL
+                            must be a valid one
+                        </p>
+                    </div>
+                </div>
             </div>
-        </section>
+        </main>
 
-        <section class="bookMark py-4">
-            <div class="container">
-                <table class="table table-light text-center text-capitalize">
-                    <thead>
-                        <tr>
-                            <th>index</th>
-                            <th>website name</th>
-                            <th>visit</th>
-                            <th>delete</th>
-                        </tr>
-                    </thead>
-                    <tbody id="dataBookMark">
-
-                    </tbody>
-                </table>
-            </div>
-        </section>
-    </main>
-
-    <!-- JS -->
-    <script src="js/index.js"></script>
-</body>
-
+        <!-- JS -->
+        <script src="js/index.js"></script>
+    </body>
 </html>

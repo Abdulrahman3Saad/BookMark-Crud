@@ -1,6 +1,9 @@
 // JS return Element Kolo(Element -> object attribute --> property)
 var bookmarkNameInput = document.getElementById("bookmarkName");
 var siteUrlInput = document.getElementById("siteUrl");
+var closeIcon = document.getElementById("close");
+var lightContainer = document.querySelector(".light-container");
+
 var siteList = [];
 
 if (localStorage.getItem("siteList") !== null) {
@@ -10,8 +13,11 @@ if (localStorage.getItem("siteList") !== null) {
 
 function createBookmark() {
     if (!(validationName() && validationUrl())) {
+        lightContainer.classList.remove("d-none");
+
         return;
     }
+
     var site = {
         name: bookmarkNameInput.value,
         url: siteUrlInput.value.includes("https://")
@@ -90,3 +96,20 @@ function validationUrl() {
         return false;
     }
 }
+
+closeIcon.addEventListener("click", function () {
+    lightContainer.classList.add("d-none");
+});
+
+lightContainer.addEventListener("click", function (e) {
+    if (e.target === lightContainer) {
+        lightContainer.classList.add("d-none");
+    }
+    console.log(e);
+});
+
+document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") {
+        lightContainer.classList.add("d-none");
+    }
+});
